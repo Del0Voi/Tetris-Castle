@@ -1,0 +1,53 @@
+
+-----------Ключевые систесы (Данные системы должны быть вынесины в отдельные папки)------------------
+
+1. Ядро приложение (Application Core)
+Основной мейн цикл - main.cpp
+Класс упрвления и иницилизации всеми остальными - Game.h Game.cpp
+Класс определящий состояние игры (пауза, смерть ....) - GameSettingMachine.h GameSettingMachine.cpp
+
+2. Менеджеры ресурсов (Resource Managers)
+Файл с загрузской текстур - TextureManager.cpp TextureManager.h
+Файл с UI\UX интерфейсом - InterfaceManager.cpp InterfaceManager.h
+Файлл для работы с текстами - FontManager.h FontManager.cpp
+Файл для работы с аудио - AudioManager.h AudioManager.cpp
+
+3. Файл геймплейных настроек (GameplayFileSetting)
+Настройки камеры (угл искревление, правила преследования и т.д.) - Camera.cpp Camera.h
+Отдельный файл с логикой генерации террейна  - IsometricMap.cpp IsometricMap.h
+Отдельный файл с логикой тетриса - TetrisGameLogic.cpp TetrisGameLogic.h
+Файл с физикой, скоройстью перемещения блоков и т.д. - PhysicsSetting.h PhysicsSetting.cpp
+
+4. Данные и настройки (Data & Configuration)
+GameSettings - Класс-модель, хранящий все настройки игры.
+SettingsManager - Отвечает за загрузку и сохранение настроек в файл (JSON/XML).
+LocalizationManager - Система локализации/перевода игры.
+SaveGameManager - Система для сохранения и загрузки прогресса игры.
+
+5. Пользовательский интерфейс (UI / GUI)
+Главный кооридинатор интерфейса - UIManager.h UIManager.cpp
+Настройки всех кнопок - UIElement.h UIElement.cpp
+Файл для отельных окон - MenuScreen.h MenuScreen.cpp
+
+6. Внутреигровые события (Event)
+Файл с внутреигровыми ивентами - EventManager.cpp EventManager.h
+
+8. Искуственный интелект (AI)
+Программа для создание сопративления игроку - GameAISetting.cpp GameAISetting.h
+
+7. Инструменты разработки (Development Tools)
+Программа для просмотра логоы - Loger.cpp
+Визуализация коллайдеров, путей AI и другой отладочной информации - DebugDrawSystem.h DebugDrawSystem.cpp
+Игровая консоль для быстрого перемещение по игре и введению чит кодов - Console.cpp
+Система для замера производительности в разных частях игры - Profiler.cpp
+
+
+----------------Дополнительно--------------
+
+9. Папка с тестурами\спрайтам\иконками
+10. Папка с JSON-файлами
+11. Папка с переводом
+
+
+
+

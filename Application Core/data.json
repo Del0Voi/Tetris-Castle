@@ -1,0 +1,11 @@
+{
+    "game": "Tetris Castle",
+    "setting": {
+        "fullscreen": true,
+        "screen": {
+            "height": 600,
+            "width": 800
+        }
+    },
+    "version": "1.0.0"
+}
