@@ -1,29 +1,30 @@
-#include "Game.h"
-#include "raymath.h"
-#include <stdlib.h>
-#include <math.h>
-Button* startButton;
+#include "/home/daniil/Tetris Castle/include/Game.h"
+
+/*ОБЪЯВЛЯЕМ СТРУКТУРЫ И ПЕРЕДАЕМ ИМ ДАННЫЕ ИЗ КЛАССОВ*/
+ScreenSetting screen = GameData::GetScreenData();
+ControlInput controlinput = GameData::GetControlData();
+
+/*ОБЪЯВЛЯЕМ КЛАСС ДЛЯ ДАЛЬНЕЙШЕГО ИСПОЛЬЗОВАНИЯ
+БЕЗ ТАКОГО ОБЪЯВЛЕНИЯ */
+Button button;
+BuildMechanic buildmechanic;
+
+Vector2 ballposition = {0,0};
+
 Game::Game()
 {
-    GameData::gameSettings.CreateJsonFile("data.json");
-    GameData::gameSettings.LoadFromJson("data.json");
-
-    ScreenSetting screen = GameData::synchronizationData();
+//    GameData::gameSettings.CreateJsonFile("data.json");
+//    GameData::gameSettings.LoadFromJson("data.json");
 
     InitWindow(screen.ScreenWidth, screen.ScreenHeight, "Tetris Castle");
-
-
     SetTargetFPS(60);
 
     textures = LoadTextures();
-    map = CreateMap(25, 25);  // Используйте MAP_WIDTH/MAP_HEIGHT
+    map = CreateMap(25, 25);  
     GenerateTerrain(&map);
 
-    camera = {0};
-    camera.target = (Vector2){0, 0};
-    camera.offset = (Vector2){screen.ScreenWidth/2.0f, screen.ScreenHeight/2.0f};
-    camera.rotation = 0.0f;
-    camera.zoom = 1.0f;
+    GameData::GetCameraData(camera);
+    Button::ButtonData();
 
     selectedTile = NULL;
 }
@@ -40,49 +41,51 @@ Game::~Game()
     CloseWindow();
 }
 
-void Game::ProcessInput()
-{
-    Vector2 mousePos = GetMousePosition();
-    Vector2 worldMousePos = GetScreenToWorld2D(mousePos, camera);
-    
-    if (IsKeyDown(KEY_W)) camera.target.y -= 400 * GetFrameTime();
-    if (IsKeyDown(KEY_S)) camera.target.y += 400 * GetFrameTime();
-    if (IsKeyDown(KEY_A)) camera.target.x -= 400 * GetFrameTime();
-    if (IsKeyDown(KEY_D)) camera.target.x += 400 * GetFrameTime();
-    
-    camera.zoom += GetMouseWheelMove() * 0.08f;
-    camera.zoom = Clamp(camera.zoom, 0.7f, 2.5f);
-    
-    selectedTile = GetTileAtScreenPos(map, worldMousePos);
-}
-
 void Game::Render()
 {
+    ballposition = GetMousePosition();
 
     BeginDrawing();
     ClearBackground((Color){40, 45, 60, 255});
-    
+
     BeginMode2D(camera);
         DrawVisibleTiles(map, camera, textures);
 
         if (selectedTile)
         {
+
             Vector2 screenPos = IsometricToScreen(selectedTile->position, map.origin);
             DrawTexturedTile(screenPos, textures.grass, selectedTile->height, true);
+
+            // Vector2 tileIsoPos = {selectedTile->position.x, selectedTile->position.z};
+            // if (buildmechanic.IsPlayerOnTile(ballposition, tileIsoPos, TILE_SIZE, TILE_SIZE/2)) {
+            //     DrawText("ON TILE!", screenPos.x, screenPos.y - 30, 20, GREEN);
+            // }
 
         }
     EndMode2D();
 
+    BuildMechanic::DrawGhostSprite(textures.house, ballposition);
+    Button::ButtonDraw();
     DrawUI();
     EndDrawing();
 }
 
 void Game::Run()
 {
+    ballposition = GetMousePosition();
     while (!WindowShouldClose())
     {
         float deltaTime = GetFrameTime();
-        ProcessInput();
+        ControlSetting::MoveControl(camera);      // Вызов статических методов
+        ControlSetting::CameraControl(camera, map, selectedTile);
+        button.isPressedButton();
+        Vector2 CurrentTile = {1,1};
+        // Vector2 tileIsoPos = {selectedTile->position.x, selectedTile->position.z};
+        // if (buildmechanic.IsPlayerOnTile(ballposition, tileIsoPos, TILE_SIZE, TILE_SIZE/2)) {
+        //     DrawText("ON TILE!", (int)selectedTile->position.x,(int)selectedTile->position.y - 30, 20, GREEN);
+        // }
+
         Render();
     }
 }

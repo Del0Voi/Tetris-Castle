@@ -1,7 +1,7 @@
 #pragma once
 
 #include "raylib.h"
-#include "/home/daniil/Tetris Castle/Resource Managers/TextureManager.h"
+#include "/home/daniil/Tetris Castle/include/TextureManager.h"
 #include <iostream>
 #define MAP_WIDTH 25
 #define MAP_HEIGHT 25

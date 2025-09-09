@@ -1,4 +1,4 @@
-#include "TextureManager.h"
+#include "/home/daniil/Tetris Castle/include/PathToProgaramms.h"
 
 GameTextures LoadTextures(void)
 {
@@ -6,12 +6,12 @@ GameTextures LoadTextures(void)
     GameTextures textures; 
     // локальный "накопитель" в него закгружаються все тектуры
     //а пото возвращаються в Game
-    textures.forest = LoadTexture("/home/daniil/Tetris Castle/resources/tile_forest.png");
-    textures.grass = LoadTexture("/home/daniil/Tetris Castle/resources/tile_grass.png");
-    textures.mountain = LoadTexture("/home/daniil/Tetris Castle/resources/tile_mountain.png");
-    textures.sand = LoadTexture("/home/daniil/Tetris Castle/resources/tile_sand.png");
-    textures.water = LoadTexture("/home/daniil/Tetris Castle/resources/tile_water.png");
-    textures.house = LoadTexture("/home/daniil/Tetris Castle/resources/Isometric-Houses-1-flip.png");
+    textures.forest = LoadTexture("/home/daniil/Tetris Castle/scr/resources/tile_forest.png");
+    textures.grass = LoadTexture("/home/daniil/Tetris Castle/scr/resources/tile_grass.png");
+    textures.mountain = LoadTexture("/home/daniil/Tetris Castle/scr/resources/tile_mountain.png");
+    textures.sand = LoadTexture("/home/daniil/Tetris Castle/scr/resources/tile_sand.png");
+    textures.water = LoadTexture("/home/daniil/Tetris Castle/scr/resources/tile_water.png");
+    textures.house = LoadTexture("/home/daniil/Tetris Castle/scr/resources/Isometric-Houses-1-flip.png");
 
     //Фильтрация текстр=ур для улучшения их качества
     SetTextureFilter(textures.grass, TEXTURE_FILTER_BILINEAR);

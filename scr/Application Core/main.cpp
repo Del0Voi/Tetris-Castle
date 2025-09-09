@@ -1,5 +1,5 @@
 #include "raylib.h"
-#include "Game.h"
+#include "/home/daniil/Tetris Castle/include/PathToProgaramms.h"
 
 int main()
 {

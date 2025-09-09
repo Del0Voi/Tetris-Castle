@@ -1,5 +1,4 @@
-#include "IsometricMap.h"
-#include "/home/daniil/Tetris Castle/Resource Managers/TextureManager.h"
+#include "/home/daniil/Tetris Castle/include/IsometricMap.h"
 #include "raymath.h"
 #include <stdlib.h>
 #include <math.h>
