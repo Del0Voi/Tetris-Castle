@@ -23,6 +23,8 @@ typedef struct
     int height;
     bool walkable;
     Vector3 position;
+    bool hasBuilding = false;
+    Texture2D buildingTexture;
 } Tile;
 
 typedef struct
@@ -42,3 +44,4 @@ void DrawIsometricMap(IsometricMap map, GameTextures textures);
 Tile* GetTileAtScreenPos(IsometricMap map, Vector2 screenPos);
 Rectangle GetCameraViewArea(Camera2D camera);
 void DrawVisibleTiles(IsometricMap map, Camera2D camera, GameTextures textures);
+Vector2 IsoToMap(Vector2 screenPos);

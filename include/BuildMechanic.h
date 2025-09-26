@@ -24,5 +24,6 @@ class BuildMechanic
     
     public:
         static void DrawGhostSprite(Texture2D textures, Vector2 ballposition);
-        bool IsPlayerOnTile(Vector2 playerScreenPos, Vector2 tileIsoPos, float tileWidth, float tileHeight);
+        void Build(IsometricMap& map, Vector2 screenPos, Texture2D texture, Camera2D camera);
+        void DrawBuildPreview(IsometricMap& map, Vector2 screenPos, Texture2D texture, Camera2D camera);
 };

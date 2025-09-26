@@ -132,6 +132,7 @@ void DrawTexturedTile(Vector2 center, Texture2D texture, int height, bool highli
     }
 }
 
+
 void DrawIsometricMap(IsometricMap map, GameTextures textures)
 {
     //Соединяем Текстуры и колизию
@@ -208,7 +209,29 @@ void DrawVisibleTiles(IsometricMap map, Camera2D camera, GameTextures textures)
                 }
                 
                 DrawTexturedTile(screenPos, texture, tile.height, false);
+            
+                if (tile.hasBuilding) {
+                    // Отрисовываем дом поверх тайла с небольшой высотой
+                    Vector2 buildingPos = screenPos;
+                    buildingPos.y -= (tile.height + 1) * (TILE_SIZE / 4); // Поднимаем дом выше
+                    
+                    Rectangle sourceRec = {0, 0, float(textures.house.width), float(textures.house.height)};
+                    Rectangle destRec = {buildingPos.x, buildingPos.y, TILE_SIZE, TILE_SIZE};
+                    Vector2 origin = {TILE_SIZE/2, TILE_SIZE/2};
+                    
+                    DrawTexturePro(textures.house, sourceRec, destRec, origin, 0.0f, WHITE);
+                }
             }
         }
     }
+}
+
+Vector2 IsoToMap(Vector2 screenPos) {
+    float halfW = TILE_SIZE / 2.0f;
+    float halfH = TILE_SIZE / 4.0f;
+
+    int x = (int)((screenPos.y / halfH + screenPos.x / halfW) / 2);
+    int y = (int)((screenPos.y / halfH - screenPos.x / halfW) / 2);
+
+    return { (float)x, (float)y };
 }

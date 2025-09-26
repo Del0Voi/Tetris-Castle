@@ -1,5 +1,13 @@
 #include "/home/daniil/Tetris Castle/include/Game.h"
 
+// struct Cell {
+//     bool hasHouse = false;
+// };
+
+// #define MAP_SIZE 25
+// #define TILE_SIZE 32
+// std::vector<std::vector<Cell>> map(MAP_SIZE, std::vector<Cell>(MAP_SIZE));
+
 /*ОБЪЯВЛЯЕМ СТРУКТУРЫ И ПЕРЕДАЕМ ИМ ДАННЫЕ ИЗ КЛАССОВ*/
 ScreenSetting screen = GameData::GetScreenData();
 ControlInput controlinput = GameData::GetControlData();
@@ -27,6 +35,8 @@ Game::Game()
     Button::ButtonData();
 
     selectedTile = NULL;
+
+
 }
 
 Game::~Game()
@@ -45,6 +55,8 @@ void Game::Render()
 {
     ballposition = GetMousePosition();
 
+    Vector2 TEST;
+
     BeginDrawing();
     ClearBackground((Color){40, 45, 60, 255});
 
@@ -55,18 +67,24 @@ void Game::Render()
         {
 
             Vector2 screenPos = IsometricToScreen(selectedTile->position, map.origin);
+            TEST = screenPos;
             DrawTexturedTile(screenPos, textures.grass, selectedTile->height, true);
-
-            // Vector2 tileIsoPos = {selectedTile->position.x, selectedTile->position.z};
-            // if (buildmechanic.IsPlayerOnTile(ballposition, tileIsoPos, TILE_SIZE, TILE_SIZE/2)) {
-            //     DrawText("ON TILE!", screenPos.x, screenPos.y - 30, 20, GREEN);
-            // }
+ 
 
         }
+        
+        buildmechanic.DrawBuildPreview(map, GetMousePosition(), textures.house, camera);
+        
+        // Обработка строительства (передаем камеру)
+        buildmechanic.Build(map, GetMousePosition(), textures.house, camera);
     EndMode2D();
-
-    BuildMechanic::DrawGhostSprite(textures.house, ballposition);
+    // std::vector<std::vector<Cell>> map(MAP_SIZE, std::vector<Cell>(MAP_SIZE));
+    // if (map[(int)selectedTile->position.x][(int)selectedTile->position.y].hasHouse) {
+    //     DrawTexture(textures.house, (int)selectedTile->position.x, (int)selectedTile->position.y - 16, WHITE);
+    // }
+    buildmechanic.DrawGhostSprite(textures.house, ballposition);
     Button::ButtonDraw();
+
     DrawUI();
     EndDrawing();
 }
@@ -80,11 +98,6 @@ void Game::Run()
         ControlSetting::MoveControl(camera);      // Вызов статических методов
         ControlSetting::CameraControl(camera, map, selectedTile);
         button.isPressedButton();
-        Vector2 CurrentTile = {1,1};
-        // Vector2 tileIsoPos = {selectedTile->position.x, selectedTile->position.z};
-        // if (buildmechanic.IsPlayerOnTile(ballposition, tileIsoPos, TILE_SIZE, TILE_SIZE/2)) {
-        //     DrawText("ON TILE!", (int)selectedTile->position.x,(int)selectedTile->position.y - 30, 20, GREEN);
-        // }
 
         Render();
     }

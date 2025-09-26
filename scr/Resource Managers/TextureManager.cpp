@@ -11,7 +11,7 @@ GameTextures LoadTextures(void)
     textures.mountain = LoadTexture("/home/daniil/Tetris Castle/scr/resources/tile_mountain.png");
     textures.sand = LoadTexture("/home/daniil/Tetris Castle/scr/resources/tile_sand.png");
     textures.water = LoadTexture("/home/daniil/Tetris Castle/scr/resources/tile_water.png");
-    textures.house = LoadTexture("/home/daniil/Tetris Castle/scr/resources/Isometric-Houses-1-flip.png");
+    textures.house = LoadTexture("/home/daniil/home.png");
 
     //Фильтрация текстр=ур для улучшения их качества
     SetTextureFilter(textures.grass, TEXTURE_FILTER_BILINEAR);
