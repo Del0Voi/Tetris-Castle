@@ -216,7 +216,7 @@ void DrawVisibleTiles(IsometricMap map, Camera2D camera, GameTextures textures)
                     buildingPos.y -= (tile.height + 1) * (TILE_SIZE / 4); // Поднимаем дом выше
                     
                     Rectangle sourceRec = {0, 0, float(textures.house.width), float(textures.house.height)};
-                    Rectangle destRec = {buildingPos.x, buildingPos.y, TILE_SIZE, TILE_SIZE};
+                    Rectangle destRec = {buildingPos.x, buildingPos.y-5, TILE_SIZE, TILE_SIZE};
                     Vector2 origin = {TILE_SIZE/2, TILE_SIZE/2};
                     
                     DrawTexturePro(textures.house, sourceRec, destRec, origin, 0.0f, WHITE);

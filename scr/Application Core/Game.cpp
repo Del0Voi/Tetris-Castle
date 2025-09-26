@@ -1,13 +1,5 @@
 #include "/home/daniil/Tetris Castle/include/Game.h"
 
-// struct Cell {
-//     bool hasHouse = false;
-// };
-
-// #define MAP_SIZE 25
-// #define TILE_SIZE 32
-// std::vector<std::vector<Cell>> map(MAP_SIZE, std::vector<Cell>(MAP_SIZE));
-
 /*ОБЪЯВЛЯЕМ СТРУКТУРЫ И ПЕРЕДАЕМ ИМ ДАННЫЕ ИЗ КЛАССОВ*/
 ScreenSetting screen = GameData::GetScreenData();
 ControlInput controlinput = GameData::GetControlData();
@@ -73,17 +65,15 @@ void Game::Render()
 
         }
         
-        buildmechanic.DrawBuildPreview(map, GetMousePosition(), textures.house, camera);
+        // buildmechanic.DrawBuildPreview(map, GetMousePosition(), textures.house, camera);
         
         // Обработка строительства (передаем камеру)
         buildmechanic.Build(map, GetMousePosition(), textures.house, camera);
     EndMode2D();
-    // std::vector<std::vector<Cell>> map(MAP_SIZE, std::vector<Cell>(MAP_SIZE));
-    // if (map[(int)selectedTile->position.x][(int)selectedTile->position.y].hasHouse) {
-    //     DrawTexture(textures.house, (int)selectedTile->position.x, (int)selectedTile->position.y - 16, WHITE);
-    // }
+
     buildmechanic.DrawGhostSprite(textures.house, ballposition);
-    Button::ButtonDraw();
+    // Button::ButtonDraw();
+    button.SlidinkPanel(textures.house);
 
     DrawUI();
     EndDrawing();

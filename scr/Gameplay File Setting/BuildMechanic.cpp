@@ -1,13 +1,7 @@
 #include "/home/daniil/Tetris Castle/include/PathToProgaramms.h"
 
-// УДАЛИТЕ ЭТИ СТРОКИ - они конфликтуют с параметрами функций
-// GameTextures textures;
-// IsometricMap map;
-// Tile tyle;
-
 void BuildMechanic::DrawGhostSprite(Texture2D textures, Vector2 position)
 {
-    // tyle.position = {0,0,0}; // УДАЛИТЕ ЭТУ СТРОКУ
     if(Button::IsBuildModeActive())
     {
         DrawTexturePro(textures,Rectangle {0, 0, 32, 32}, 

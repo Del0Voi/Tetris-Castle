@@ -19,9 +19,13 @@ class Button
 {
     static ButtonSetting buttonsetting;
 
+
     public:
+
+        Rectangle iconPositions;
         static ButtonSetting ButtonData();
         static void ButtonDraw();
         bool isPressedButton();
         static bool IsBuildModeActive();
+        void SlidinkPanel(Texture2D texture);
 };
