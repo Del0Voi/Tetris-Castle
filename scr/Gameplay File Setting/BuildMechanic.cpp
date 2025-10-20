@@ -1,4 +1,6 @@
-#include "/home/daniil/Tetris Castle/include/PathToProgaramms.h"
+#include "/home/daniil/Tetris Castle/include/BuildMechanic.h"
+
+
 
 void BuildMechanic::DrawGhostSprite(Texture2D textures, Vector2 position)
 {
@@ -10,7 +12,7 @@ void BuildMechanic::DrawGhostSprite(Texture2D textures, Vector2 position)
     }
 }
 
-void BuildMechanic::Build(IsometricMap& map, Vector2 screenPos, Texture2D texture, Camera2D camera)
+void BuildMechanic::Build(IsometricMap& map, Vector2 screenPos, Texture2D texture, Camera2D camera, Tetris& tetris)
 {
     if (!Button::IsBuildModeActive()) return;
     
@@ -36,6 +38,8 @@ void BuildMechanic::Build(IsometricMap& map, Vector2 screenPos, Texture2D textur
             if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) 
             {
                 tile->hasBuilding = true;
+                tetris.TileIsBuild = true;
+                std::cout << "Здание построено! Тетрис активирован" << std::endl;
                 std::cout << "Building placed at: " << tile->position.x << ", " << tile->position.z 
                          << " | Screen pos: " << screenPos.x << ", " << screenPos.y
                          << " | World pos: " << worldPos.x << ", " << worldPos.y << std::endl;

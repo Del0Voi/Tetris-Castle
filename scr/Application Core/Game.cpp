@@ -6,8 +6,11 @@ ControlInput controlinput = GameData::GetControlData();
 
 /*ОБЪЯВЛЯЕМ КЛАСС ДЛЯ ДАЛЬНЕЙШЕГО ИСПОЛЬЗОВАНИЯ
 БЕЗ ТАКОГО ОБЪЯВЛЕНИЯ */
+ButtonSetting buttonsetting;
 Button button;
 BuildMechanic buildmechanic;
+Tetris tetris;
+Tile tile;
 
 Vector2 ballposition = {0,0};
 
@@ -27,7 +30,8 @@ Game::Game()
     Button::ButtonData();
 
     selectedTile = NULL;
-
+    tetris.TileIsBuild = false; 
+    buttonsetting.isPressed = false;
 
 }
 
@@ -47,33 +51,40 @@ void Game::Render()
 {
     ballposition = GetMousePosition();
 
-    Vector2 TEST;
-
     BeginDrawing();
     ClearBackground((Color){40, 45, 60, 255});
 
-    BeginMode2D(camera);
-        DrawVisibleTiles(map, camera, textures);
+        BeginMode2D(camera);
+            DrawVisibleTiles(map, camera, textures);
 
-        if (selectedTile)
+            if (selectedTile)
+            {
+                Vector2 screenPos = IsometricToScreen(selectedTile->position, map.origin);
+                DrawTexturedTile(screenPos, textures.grass, selectedTile->height, true);
+            }
+
+        EndMode2D();
+    if(!tetris.TileIsBuild)
+    {
+        
+        BeginMode2D(camera);
+            buildmechanic.Build(map, GetMousePosition(), textures.house, camera, tetris);
+        EndMode2D();
+        buildmechanic.DrawGhostSprite(textures.house, ballposition);
+
+        button.SlidinkPanel(textures.house);
+
+    }
+    if(tetris.TileIsBuild) // Режим тетриса активен
+    {
+
+        tetris.StartTetris();
+        if(IsKeyDown(KEY_F))
         {
-
-            Vector2 screenPos = IsometricToScreen(selectedTile->position, map.origin);
-            TEST = screenPos;
-            DrawTexturedTile(screenPos, textures.grass, selectedTile->height, true);
- 
-
+            tetris.TileIsBuild = false;
+            Button::SetBuildModeActive(false);
         }
-        
-        // buildmechanic.DrawBuildPreview(map, GetMousePosition(), textures.house, camera);
-        
-        // Обработка строительства (передаем камеру)
-        buildmechanic.Build(map, GetMousePosition(), textures.house, camera);
-    EndMode2D();
-
-    buildmechanic.DrawGhostSprite(textures.house, ballposition);
-    // Button::ButtonDraw();
-    button.SlidinkPanel(textures.house);
+    }
 
     DrawUI();
     EndDrawing();
@@ -85,8 +96,7 @@ void Game::Run()
     while (!WindowShouldClose())
     {
         float deltaTime = GetFrameTime();
-        ControlSetting::MoveControl(camera);      // Вызов статических методов
-        ControlSetting::CameraControl(camera, map, selectedTile);
+
         button.isPressedButton();
 
         Render();
@@ -98,7 +108,7 @@ void Game::DrawUI()
     DrawRectangle(0, 0, 1280, 35, Fade(BLACK, 0.8f));
     DrawText("Isometric Strategy - Right click to move | WASD: Camera | Mouse wheel: Zoom", 10, 8, 20, WHITE);
     
-    if (selectedTile)
+    if (selectedTile && tetris.TileIsBuild == false)
     {
         const char* tileName = "";
         switch (selectedTile->type) {

@@ -18,7 +18,7 @@ struct ButtonSetting
 class Button
 {
     static ButtonSetting buttonsetting;
-
+    static bool buildModeActive;
 
     public:
 
@@ -28,4 +28,5 @@ class Button
         bool isPressedButton();
         static bool IsBuildModeActive();
         void SlidinkPanel(Texture2D texture);
+        static void SetBuildModeActive(bool active);
 };

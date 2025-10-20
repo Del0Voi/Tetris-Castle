@@ -183,6 +183,7 @@ Rectangle GetCameraViewArea(Camera2D camera)
 
 void DrawVisibleTiles(IsometricMap map, Camera2D camera, GameTextures textures)
 {
+    Tetris tetris;
     Rectangle viewArea = GetCameraViewArea(camera);
     viewArea.x -= TILE_SIZE * 2;
     viewArea.y -= TILE_SIZE * 2;
@@ -220,18 +221,14 @@ void DrawVisibleTiles(IsometricMap map, Camera2D camera, GameTextures textures)
                     Vector2 origin = {TILE_SIZE/2, TILE_SIZE/2};
                     
                     DrawTexturePro(textures.house, sourceRec, destRec, origin, 0.0f, WHITE);
+                    tile.hasBuilding = false;
                 }
             }
         }
     }
 }
 
-Vector2 IsoToMap(Vector2 screenPos) {
-    float halfW = TILE_SIZE / 2.0f;
-    float halfH = TILE_SIZE / 4.0f;
+void Zoom()
+{
 
-    int x = (int)((screenPos.y / halfH + screenPos.x / halfW) / 2);
-    int y = (int)((screenPos.y / halfH - screenPos.x / halfW) / 2);
-
-    return { (float)x, (float)y };
 }

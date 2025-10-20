@@ -2,6 +2,7 @@
 
 #include "raylib.h"
 #include "/home/daniil/Tetris Castle/include/TextureManager.h"
+#include "/home/daniil/Tetris Castle/include/tetrisMain.h"
 #include <iostream>
 #define MAP_WIDTH 25
 #define MAP_HEIGHT 25
@@ -44,4 +45,4 @@ void DrawIsometricMap(IsometricMap map, GameTextures textures);
 Tile* GetTileAtScreenPos(IsometricMap map, Vector2 screenPos);
 Rectangle GetCameraViewArea(Camera2D camera);
 void DrawVisibleTiles(IsometricMap map, Camera2D camera, GameTextures textures);
-Vector2 IsoToMap(Vector2 screenPos);
+void Zoom();

@@ -8,3 +8,4 @@
 #include "/home/daniil/Tetris Castle/include/ButtonUI.h"
 #include "/home/daniil/Tetris Castle/include/Game.h"
 #include "/home/daniil/Tetris Castle/include/BuildMechanic.h"
+#include "/home/daniil/Tetris Castle/include/tetrisMain.h"

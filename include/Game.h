@@ -15,9 +15,14 @@ public:
     Game();
     ~Game();
     void Run();
+    void RenderMapMode();
+    void RenderTetrisMode();
+    void SwitchToTetrisMode();
+    void SwitchToMapMode();
 private:
     void Render();
     void DrawUI();
+
 
     IsometricMap map;
     GameTextures textures;

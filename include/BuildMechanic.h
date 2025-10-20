@@ -1,11 +1,15 @@
 #pragma once
 
-#include "/home/daniil/Tetris Castle/include/PathToProgaramms.h"
+#include "/home/daniil/Tetris Castle/include/IsometricMap.h"
+#include "/home/daniil/Tetris Castle/include/tetrisMain.h"
+#include "/home/daniil/Tetris Castle/include/ButtonUI.h"
 
 #include "raylib.h"
 #include <vector>
 #include <string>
 #include <iostream>
+
+
 
 struct BuildParametrs
 {
@@ -24,6 +28,6 @@ class BuildMechanic
     
     public:
         static void DrawGhostSprite(Texture2D textures, Vector2 ballposition);
-        void Build(IsometricMap& map, Vector2 screenPos, Texture2D texture, Camera2D camera);
+        void Build(IsometricMap& map, Vector2 screenPos, Texture2D texture, Camera2D camera, Tetris& tetris);
         void DrawBuildPreview(IsometricMap& map, Vector2 screenPos, Texture2D texture, Camera2D camera);
 };
